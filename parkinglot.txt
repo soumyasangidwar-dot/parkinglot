@@ -1,0 +1,82 @@
+import java.util.ArrayList;
+import java.util.HashMap;
+
+public class parkinglot{
+ArrayList<parkingslot>p=new ArrayList<>();
+HashMap<String,parkingslot>parkedveh=new HashMap<>();
+
+    public parkinglot(int capacity){
+        for(int i=0;i<capacity;i++){
+            p.add(new parkingslot(i));
+        }
+    }
+
+
+   public void parkvehicle(Vehicle v){
+      String number=v.getVehicleNumber().toUpperCase();
+       if(parkedveh.containsKey(number)){
+        System.out.println("already parked ");
+        return;
+       }
+  
+         for(parkingslot slot : p) {
+
+        if(!slot.isOccupied()) {
+
+            slot.parkVehicle(v);
+            parkedveh.put(number, slot);
+
+            System.out.println("Vehicle parked successfully!");
+            return;
+        }
+    }
+
+       
+   }
+
+
+    
+     public void removehicle(String s) {
+
+    String number =s.toUpperCase();
+
+    if (parkedveh.containsKey(number)) {
+
+        parkingslot slot = parkedveh.get(number);
+
+        slot.removeVehicle();
+
+        parkedveh.remove(number);
+
+        System.out.println("Vehicle removed successfully!");
+    }
+    else {
+        System.out.println("Vehicle was not present!");
+    }
+}
+
+
+public void search(String numb){
+   if(parkedveh.containsKey(numb.toUpperCase())){
+    parkingslot park=parkedveh.get(numb.toUpperCase());
+        Vehicle v = park.getVehicle();
+    System.out.println(v.getOwnerName());
+     System.out.println(v.getVehicleType());
+   }
+
+   else{
+    System.out.println("vehicle not found");
+   }
+
+}
+
+public void display(){
+    for(parkingslot slot:p){
+        if (slot.isOccupied()) {
+        System.out.println(slot.getVehicle().getVehicleType());
+        }
+    }
+}
+
+
+}

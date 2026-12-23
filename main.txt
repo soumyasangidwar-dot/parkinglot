@@ -1,0 +1,82 @@
+
+import java.util.Scanner;
+
+public class main {
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        // Create parking lot with 5 slots
+        parkinglot p = new parkinglot(5);
+
+        int choice;
+
+        do {
+
+            System.out.println("\n===== PARKING LOT MANAGEMENT =====");
+            System.out.println("1. Park Vehicle");
+            System.out.println("2. Remove Vehicle");
+            System.out.println("3. Search Vehicle");
+            System.out.println("4. Display Parked Vehicles");
+            System.out.println("9. Exit");
+
+            System.out.print("Enter your choice: ");
+            choice = sc.nextInt();
+            sc.nextLine();
+
+            switch (choice) {
+
+                case 1:
+
+                    System.out.print("Enter vehicle number: ");
+                    String number = sc.nextLine();
+
+                    System.out.print("Enter vehicle type: ");
+                    String type = sc.nextLine();
+
+                    System.out.print("Enter owner name: ");
+                    String owner = sc.nextLine();
+
+                    Vehicle v = new Vehicle(number, type, owner);
+
+                    p.parkvehicle(v);
+                    break;
+
+                case 2:
+
+                    System.out.print("Enter vehicle number to remove: ");
+                    String removeNumber = sc.nextLine();
+                   
+
+                    p.removehicle(removeNumber);
+                    break;
+
+                case 3:
+
+                    System.out.print("Enter vehicle number to search: ");
+                    String searchNumber = sc.nextLine();
+
+                    p.search(searchNumber);
+                    break;
+
+                case 4:
+
+                    p.display();
+                    break;
+
+                case 9:
+
+                    System.out.println("Exiting Parking Lot System...");
+                    break;
+
+                default:
+
+                    System.out.println("Invalid choice!");
+            }
+
+        } while (choice != 9);
+
+        sc.close();
+    }
+}

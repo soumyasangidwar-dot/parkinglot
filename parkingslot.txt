@@ -1,0 +1,41 @@
+import java.util.ArrayList;
+import java.util.HashMap;
+ 
+ class parkingslot {
+
+    private int slotId;
+    private boolean occupied;
+     Vehicle vehicle;
+
+    public parkingslot(int slotId) {
+        this.slotId = slotId;
+        this.occupied = false;
+        this.vehicle = null;
+    }
+
+    public int getSlotId() {
+        return slotId;
+    }
+
+    public boolean isOccupied() {
+        return occupied;
+    }
+
+    public Vehicle getVehicle() {
+        return vehicle;
+    }
+
+    public void parkVehicle(Vehicle vehicle) {
+        this.vehicle = vehicle;
+        this.occupied = true;
+    }
+
+    public void removeVehicle() {
+        this.vehicle = null;
+        this.occupied = false;
+    }
+
+
+
+
+}
